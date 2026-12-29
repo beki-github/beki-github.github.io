@@ -1,0 +1,11 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs & OS junk
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,226 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import profile from '../../data/profile.json';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prev: index > 0 ? projects[index - 1] : null,
+      next: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const { Content } = await render(project);
+const { plate, title, subtitle, category, year, role, status, stack, repoUrl, liveUrl, highlights } =
+  project.data;
+---
+
+<BaseLayout title={`${title} — ${profile.name}`} description={subtitle}>
+  <article class="case-study">
+    <div class="container">
+      <div class="back-row">
+        <a href="/work" class="text-link">← Back to Work Archive</a>
+      </div>
+
+      <header class="cs-header">
+        <span class="mono" style="color: var(--ochre);">
+          PLATE {plate} · {category}
+        </span>
+        <h1 class="display cs-title">{title}</h1>
+        <p class="cs-subtitle">{subtitle}</p>
+
+        <div class="meta-strip">
+          <div class="meta-cell">
+            <span class="mono muted">Role</span>
+            <span>{role}</span>
+          </div>
+          <div class="meta-cell">
+            <span class="mono muted">Year</span>
+            <span>{year}</span>
+          </div>
+          <div class="meta-cell">
+            <span class="mono muted">Status</span>
+            <span>{status}</span>
+          </div>
+          <div class="meta-cell">
+            <span class="mono muted">Stack</span>
+            <span>{stack.join(', ')}</span>
+          </div>
+        </div>
+
+        {(repoUrl || liveUrl) && (
+          <div class="cs-links">
+            {repoUrl && (
+              <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Source Repository ↗
+              </a>
+            )}
+            {liveUrl && (
+              <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="btn">
+                Live Demo ↗
+              </a>
+            )}
+          </div>
+        )}
+      </header>
+
+      <section class="highlights-box">
+        <span class="mono" style="color: var(--ochre);">Key Highlights</span>
+        <ul>
+          {highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <div class="prose cs-body">
+        <Content />
+      </div>
+
+      <nav class="plate-nav" aria-label="Project navigation">
+        <div>
+          {prev && (
+            <a href={`/work/${prev.id}`} class="plate-nav-link">
+              <span class="mono muted">← Previous Plate</span>
+              <span class="plate-nav-title">{prev.data.title}</span>
+            </a>
+          )}
+        </div>
+        <div class="align-right">
+          {next && (
+            <a href={`/work/${next.id}`} class="plate-nav-link">
+              <span class="mono muted">Next Plate →</span>
+              <span class="plate-nav-title">{next.data.title}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-study {
+    padding: 4rem 0 3.75rem;
+  }
+
+  .back-row {
+    margin-bottom: 1.5rem;
+  }
+
+  .cs-header {
+    padding-bottom: 1.65rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.75rem;
+  }
+
+  .cs-title {
+    font-size: clamp(2.8rem, 6vw, 4.4rem);
+    margin: 0.65rem 0 0.85rem;
+  }
+
+  .cs-subtitle {
+    font-size: 1.15rem;
+    color: var(--vellum-soft);
+    max-width: 62ch;
+    line-height: 1.62;
+    margin-bottom: 2rem;
+  }
+
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    padding: 1.35rem 1.6rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--surface-soft);
+    margin-bottom: 1.75rem;
+  }
+
+  .meta-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.94rem;
+    color: var(--vellum);
+  }
+
+  .cs-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .highlights-box {
+    background: var(--surface);
+    border: 1px solid var(--rule-warm);
+    border-radius: var(--radius-md);
+    padding: 1.6rem 1.9rem;
+    margin-bottom: 2rem;
+    max-width: 70ch;
+  }
+
+  .highlights-box ul {
+    margin: 0.75rem 0 0 1.15rem;
+    color: var(--vellum-soft);
+  }
+
+  .highlights-box li {
+    margin-bottom: 0.45rem;
+  }
+
+  .cs-body {
+    margin-bottom: 4rem;
+  }
+
+  .plate-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+
+  .plate-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .plate-nav-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.55rem;
+    color: var(--vellum);
+    transition: color 0.2s ease;
+  }
+
+  .plate-nav-link:hover .plate-nav-title {
+    color: var(--ochre);
+  }
+
+  .align-right {
+    text-align: right;
+  }
+
+  @media (max-width: 760px) {
+    .meta-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .align-right {
+      text-align: left;
+    }
+  }
+</style>

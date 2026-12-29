@@ -1,0 +1,48 @@
+{
+  "experience": [
+    {
+      "role": "Unity VR Developer",
+      "organization": "Efuye Gela",
+      "period": "2025 — Present",
+      "location": "Ethiopia",
+      "type": "Experience",
+      "highlights": [
+        "Engineered a modular VR task system in Unity (C#) using the Meta Interaction SDK to guide users through step-by-step interactive training scenarios.",
+        "Built reusable object-detection and placement mechanics, automating how virtual items are recognized, spawned, and locked into place.",
+        "Diagnosed and resolved CPU and GPU bottlenecks using Unity profiling tools to sustain smooth VR frame rates."
+      ],
+      "stack": ["Unity", "C#", "Meta Interaction SDK", "VR Profiling"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc. Computer Science",
+      "institution": "Hawassa University",
+      "period": "Apr 2024 — Present",
+      "location": "Hawassa, Ethiopia",
+      "courses": [
+        "Software Engineering",
+        "Object-Oriented Programming",
+        "Data Structures & Algorithms",
+        "Fundamentals of Programming in C++",
+        "Applied Mathematics I"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "ALX Professional Foundation",
+      "issuer": "ALX",
+      "period": "Jun 2025 — Sep 2025"
+    },
+    {
+      "title": "Fundamentals of AI",
+      "issuer": "Udemy",
+      "period": "Jan 2025 — Feb 2025"
+    }
+  ],
+  "languages": [
+    { "name": "Amharic", "level": "C2 (Native)" },
+    { "name": "English", "level": "B2 (Upper Intermediate)" }
+  ]
+}

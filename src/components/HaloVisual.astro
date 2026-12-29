@@ -1,0 +1,134 @@
+---
+// Dual monumental watermark backdrop inside the hero band:
+//   - Left (behind the name, tilted & bleeding far left): minimalist Attack on Titan 3-wall map
+//     (unbroken Wall Maria, Wall Rose, Wall Sina circles with attached outward half-oval bastions).
+//   - Right (bleeding off right edge): enlarged subtle Unity mark.
+// Uses CSS variables so dark (Espresso & Terracotta) and light (Aged Washi & Charcoal) both shine.
+---
+
+<div class="hero-watermarks" aria-hidden="true">
+  <!-- Minimalist Attack on Titan 3-Wall Map (left side behind name) -->
+  <div class="aot-walls">
+    <svg viewBox="0 0 400 400" class="aot-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="192" stroke="var(--ochre)" stroke-opacity="0.32" stroke-width="0.6" stroke-dasharray="2 6" />
+
+      <g stroke="var(--ochre)" stroke-opacity="0.22" stroke-width="0.6">
+        <line x1="200" y1="8" x2="200" y2="392" />
+        <line x1="8" y1="200" x2="392" y2="200" />
+      </g>
+
+      <!-- Wall Maria (unbroken circle + 4 outward attached half-oval districts) -->
+      <circle cx="200" cy="200" r="152" stroke="var(--vellum)" stroke-width="2.1" />
+      <g stroke="var(--vellum)" stroke-width="1.8" stroke-linecap="round">
+        <path d="M 182 49.07 A 18 18 0 0 1 218 49.07" />
+        <path d="M 350.93 182 A 18 18 0 0 1 350.93 218" />
+        <path d="M 218 350.93 A 18 18 0 0 1 182 350.93" />
+        <path d="M 49.07 218 A 18 18 0 0 1 49.07 182" />
+      </g>
+      <circle cx="200" cy="200" r="147" stroke="var(--ochre)" stroke-opacity="0.38" stroke-width="0.65" />
+
+      <!-- Wall Rose (unbroken circle + 4 outward attached half-oval districts) -->
+      <circle cx="200" cy="200" r="104" stroke="var(--vellum)" stroke-width="1.85" />
+      <g stroke="var(--vellum)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M 186 96.95 A 14 14 0 0 1 214 96.95" />
+        <path d="M 303.05 186 A 14 14 0 0 1 303.05 214" />
+        <path d="M 214 303.05 A 14 14 0 0 1 186 303.05" />
+        <path d="M 96.95 214 A 14 14 0 0 1 96.95 186" />
+      </g>
+      <circle cx="200" cy="200" r="99.5" stroke="var(--ochre)" stroke-opacity="0.34" stroke-width="0.6" />
+
+      <!-- Wall Sina (unbroken circle + 4 outward attached half-oval districts) -->
+      <circle cx="200" cy="200" r="58" stroke="var(--vellum)" stroke-width="1.65" />
+      <g stroke="var(--vellum)" stroke-width="1.45" stroke-linecap="round">
+        <path d="M 189.5 142.96 A 10.5 10.5 0 0 1 210.5 142.96" />
+        <path d="M 257.04 189.5 A 10.5 10.5 0 0 1 257.04 210.5" />
+        <path d="M 210.5 257.04 A 10.5 10.5 0 0 1 189.5 257.04" />
+        <path d="M 142.96 210.5 A 10.5 10.5 0 0 1 142.96 189.5" />
+      </g>
+
+      <!-- Center capital marker (Mitras) -->
+      <circle cx="200" cy="200" r="7" stroke="var(--ochre)" stroke-width="1.05" />
+      <circle cx="200" cy="200" r="2.2" fill="var(--vellum)" />
+    </svg>
+  </div>
+
+  <!-- Enlarged subtle Unity mark (right side) -->
+  <div class="unity-bleed">
+    <svg viewBox="0 0 24 24" class="unity-bleed-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"
+        fill="var(--vellum)"
+        stroke="var(--ochre)"
+        stroke-width="0.045"
+      />
+    </svg>
+  </div>
+</div>
+
+<style>
+  .hero-watermarks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .aot-walls {
+    position: absolute;
+    left: -26%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-14deg);
+    width: clamp(720px, 64vw, 1080px);
+    height: clamp(720px, 64vw, 1080px);
+    opacity: var(--wm-aot-opacity);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aot-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .unity-bleed {
+    position: absolute;
+    right: -18%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-7deg);
+    width: clamp(760px, 76vw, 1200px);
+    height: clamp(760px, 76vw, 1200px);
+    opacity: var(--wm-unity-opacity);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .unity-bleed-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  :global(.hero:hover) .aot-walls {
+    opacity: var(--wm-aot-hover);
+    transform: translateY(-50%) rotate(-10deg) scale(1.015);
+  }
+
+  :global(.hero:hover) .unity-bleed {
+    opacity: var(--wm-unity-hover);
+    transform: translateY(-50%) rotate(-4.5deg) scale(1.02);
+  }
+
+  @media (max-width: 960px) {
+    .aot-walls {
+      left: -44%;
+      width: 600px;
+      height: 600px;
+    }
+
+    .unity-bleed {
+      right: -34%;
+      width: 680px;
+      height: 680px;
+    }
+  }
+</style>

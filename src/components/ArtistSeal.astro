@@ -1,0 +1,41 @@
+---
+interface Props {
+  label?: string;
+  size?: number;
+}
+const { label = 'BE', size = 32 } = Astro.props;
+---
+
+<span
+  class="artist-seal"
+  style={`width:${size}px;height:${size}px;`}
+  aria-hidden="true"
+  title={label}
+>
+  <svg viewBox="0 0 44 44" width={size} height={size} fill="none">
+    <circle cx="22" cy="22" r="19" fill="var(--seal-fill)" stroke="var(--oxblood)" stroke-width="1.15" />
+    <circle cx="22" cy="22" r="15.2" stroke="var(--ochre)" stroke-opacity="0.55" stroke-width="0.65" stroke-dasharray="1.8 2" />
+    <circle cx="22" cy="5.5" r="1.2" fill="var(--oxblood)" />
+    <circle cx="22" cy="38.5" r="1.2" fill="var(--oxblood)" />
+    <text
+      x="22"
+      y="27"
+      text-anchor="middle"
+      fill="var(--vellum)"
+      font-family="'Cormorant Garamond', Georgia, serif"
+      font-size="13"
+      letter-spacing="0.6"
+    >
+      {label}
+    </text>
+  </svg>
+</span>
+
+<style>
+  .artist-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+</style>

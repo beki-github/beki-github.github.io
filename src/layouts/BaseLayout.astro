@@ -1,0 +1,157 @@
+---
+import '../styles/global.css';
+import profile from '../data/profile.json';
+import ArtistSeal from '../components/ArtistSeal.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} — ${profile.role}`,
+  description = profile.tagline,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!-- Prevent theme flash before paint -->
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <span class="marginalia" aria-hidden="true">
+      {profile.name} · Archive MMXXVI
+    </span>
+
+    <!-- Barless floating corner header with quiet theme toggle + menu -->
+    <header class="floating-header">
+      <a href="/" class="float-brand" aria-label={`${profile.name} Home`}>
+        <ArtistSeal label={profile.monogram} size={28} />
+      </a>
+
+      <div class="float-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle light or dark mode"
+        >
+          Light
+        </button>
+
+        <div class="float-menu-wrap">
+          <button
+            type="button"
+            class="float-menu-btn"
+            id="menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="float-nav"
+          >
+            <span>Menu</span>
+          </button>
+
+          <nav class="float-nav" id="float-nav" aria-label="Primary" hidden>
+            <a href="/" class={isActive('/') ? 'active' : ''}>Index</a>
+            <a href="/work" class={isActive('/work') ? 'active' : ''}>Archive</a>
+            <a href="/about" class={isActive('/about') ? 'active' : ''}>Curriculum</a>
+            <a href={profile.cvPath} target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <ArtistSeal label={profile.monogram} size={24} />
+          <span class="mono muted">{profile.name} · {profile.location}</span>
+        </div>
+
+        <div class="footer-links">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.cvPath} download>Download CV</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+
+      function syncThemeLabel() {
+        if (!themeBtn) return;
+        const current = root.getAttribute('data-theme') || 'dark';
+        themeBtn.textContent = current === 'dark' ? 'Light' : 'Dark';
+      }
+
+      syncThemeLabel();
+
+      themeBtn?.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+        syncThemeLabel();
+      });
+
+      const btn = document.getElementById('menu-btn');
+      const nav = document.getElementById('float-nav');
+
+      function setOpen(open: boolean) {
+        if (!btn || !nav) return;
+        btn.setAttribute('aria-expanded', String(open));
+        nav.hidden = !open;
+      }
+
+      btn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        setOpen(!isOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!nav || nav.hidden) return;
+        if (!nav.contains(e.target as Node) && e.target !== btn) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    </script>
+  </body>
+</html>

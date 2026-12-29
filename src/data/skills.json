@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "label": "Languages",
+      "items": ["C++", "C#", "Python", "GDScript", "GLSL", "Java", "SQL"]
+    },
+    {
+      "label": "Graphics & Engines",
+      "items": ["OpenGL 4.3", "Unity 6", "Godot 4", "Meta Interaction SDK", "GLM", "GDShader"]
+    },
+    {
+      "label": "Backend & Tools",
+      "items": ["Django REST Framework", "JWT Auth", "SQLite", "CMake", "Git", "Pygame", "GLFW / GLAD"]
+    },
+    {
+      "label": "Core Engineering",
+      "items": ["Multithreading", "Object-Oriented Design", "Performance Profiling", "Debugging", "Cross-Platform Builds"]
+    }
+  ]
+}

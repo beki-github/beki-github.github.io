@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import profile from '../../data/profile.json';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
+---
+
+<BaseLayout
+  title={`Work Archive — ${profile.name}`}
+  description="Selected engineering projects across real-time graphics, Unity, Godot, and backend systems."
+>
+  <section class="archive-section">
+    <div class="container">
+      <div class="archive-head">
+        <span class="mono" style="color: var(--verdigris);">Archive · Index of Plates</span>
+        <h1 class="display archive-title">Selected Work</h1>
+        <p class="archive-lead">
+          Case studies spanning real-time C++/OpenGL rendering, modular Unity VR &amp; Godot systems, and Python/Django backend services.
+        </p>
+
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`filter-btn ${idx === 0 ? 'active' : ''}`}
+              data-category={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="archive-grid" id="project-grid">
+        {projects.map((project) => (
+          <div class="project-slot" data-category={project.data.category}>
+            <ProjectCard project={project} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const slots = document.querySelectorAll<HTMLElement>('.project-slot');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.category;
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      slots.forEach((slot) => {
+        const match = target === 'All' || slot.dataset.category === target;
+        slot.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .archive-section {
+    padding: 4.25rem 0 3.75rem;
+  }
+
+  .archive-head {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.65rem;
+  }
+
+  .archive-title {
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    margin: 0.5rem 0 0.9rem;
+  }
+
+  .archive-lead {
+    max-width: 60ch;
+    color: var(--vellum-soft);
+    font-size: 1.05rem;
+    line-height: 1.68;
+    margin-bottom: 1.85rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .filter-btn {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.96rem;
+    letter-spacing: 0.02em;
+    padding: 0.48rem 1.2rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background: var(--btn-bg);
+    color: var(--slate);
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--vellum);
+    border-color: var(--rule-warm);
+  }
+
+  .filter-btn.active {
+    background: var(--vellum);
+    color: var(--bg-deep);
+    border-color: var(--vellum);
+    font-style: normal;
+  }
+
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+  }
+
+  @media (max-width: 1120px) {
+    .archive-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .project-slot {
+    display: flex;
+  }
+
+  .project-slot :global(.project-card) {
+    width: 100%;
+  }
+
+  @media (max-width: 800px) {
+    .archive-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

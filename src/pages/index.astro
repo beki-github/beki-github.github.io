@@ -1,0 +1,427 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HaloVisual from '../components/HaloVisual.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import profile from '../data/profile.json';
+import expData from '../data/experience.json';
+
+const allProjects = await getCollection('projects');
+const featured = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={`${profile.name} — ${profile.role}`} description={profile.tagline}>
+  <!-- Hero composed on a Cinematography Rule-of-Thirds Stage with oversized cropped Unity watermark -->
+  <section class="hero">
+    <!-- Oversized cropped Unity mark bleeding beyond the viewport edge -->
+    <HaloVisual />
+
+    <div class="container hero-stage">
+      <!-- Cinematography rule-of-thirds + layered sub-grid drafting system -->
+      <div class="thirds-grid" aria-hidden="true">
+        <span class="sub-grid-minor"></span>
+        <span class="sub-grid-major"></span>
+        <span class="t-line v1"></span>
+        <span class="t-line v2"></span>
+        <span class="t-line h1"></span>
+        <span class="t-line h2"></span>
+        <span class="t-cross c1">+</span>
+        <span class="t-cross c2">+</span>
+        <span class="t-cross c3">+</span>
+        <span class="t-cross c4">+</span>
+      </div>
+
+      <!-- Centered top eyebrow: role & location -->
+      <p class="eyebrow">
+        {profile.role} · {profile.location}
+      </p>
+
+      <!-- Content anchored along the left two-thirds upper/lower power bands -->
+      <div class="hero-content">
+        <div class="hero-upper">
+          <h1 class="display hero-title">
+            Bereket <em>Endale</em>
+          </h1>
+        </div>
+
+        <div class="hero-lower">
+          <p class="hero-tagline">{profile.tagline}</p>
+
+          <div class="hero-actions">
+            <a href="/work" class="btn btn-primary">Explore Archive</a>
+            <a href={profile.cvPath} class="btn" download>Download CV</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-right direct links balancing the hero frame -->
+      <div class="hero-links">
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="text-link">
+          GitHub / {profile.githubHandle}
+        </a>
+        <a href={`mailto:${profile.email}`} class="text-link">
+          {profile.email}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-index">I.</span>
+          <h2 class="section-title">Selected Plates</h2>
+        </div>
+        <a href="/work" class="text-link">Full Archive ({allProjects.length}) →</a>
+      </div>
+
+      <div class="projects-grid">
+        {featured.map((project, idx) => (
+          <ProjectCard project={project} lead={idx === 0} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-compact">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-index">II.</span>
+          <h2 class="section-title">Experience &amp; Education</h2>
+        </div>
+        <a href="/about" class="text-link">Curriculum Vitae →</a>
+      </div>
+
+      <div class="ledger">
+        {expData.experience.map((item) => (
+          <div class="ledger-row">
+            <span class="ledger-period">{item.period}</span>
+            <div>
+              <h3 class="ledger-title">
+                {item.role} <span class="muted">· {item.organization}</span>
+              </h3>
+              <p class="ledger-desc">{item.highlights[0]}</p>
+            </div>
+            <span class="ledger-tag">{item.type}</span>
+          </div>
+        ))}
+
+        {expData.education.map((edu) => (
+          <div class="ledger-row">
+            <span class="ledger-period">{edu.period}</span>
+            <div>
+              <h3 class="ledger-title">
+                {edu.degree} <span class="muted">· {edu.institution}</span>
+              </h3>
+              <p class="ledger-desc">
+                {edu.courses.slice(0, 4).join(' · ')}
+              </p>
+            </div>
+            <span class="ledger-tag verdigris">Education</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule-warm);
+    background:
+      radial-gradient(circle at 82% 48%, var(--hero-glow-1), transparent 46%),
+      radial-gradient(ellipse 55% 60% at 24% 38%, var(--hero-glow-2), transparent 70%);
+  }
+
+  /* Stage aligns content cleanly while Unity watermark bleeds off the viewport edge */
+  .hero-stage {
+    position: relative;
+    min-height: 490px;
+    display: flex;
+    align-items: stretch;
+  }
+
+  /* Multi-tier rule-of-thirds + 9×9 & 27×27 architectural sub-grids */
+  .thirds-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Tier 2: 9×9 sub-grid (3 subdivisions per third) */
+  .sub-grid-major {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+    background-size: 11.111% 11.111%;
+    mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 58%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 58%, transparent 100%);
+  }
+
+  /* Tier 3: Fine 27×27 micro drafting sub-grid */
+  .sub-grid-minor {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+    background-size: 3.7037% 3.7037%;
+    mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 45%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 45%, transparent 100%);
+  }
+
+  .t-line {
+    position: absolute;
+    background: var(--grid-third);
+  }
+
+  .t-line.v1 {
+    top: 0;
+    bottom: 0;
+    left: 33.333%;
+    width: 1px;
+  }
+
+  .t-line.v2 {
+    top: 0;
+    bottom: 0;
+    left: 66.666%;
+    width: 1px;
+    background: var(--grid-third-accent);
+  }
+
+  .t-line.h1 {
+    left: 0;
+    right: 0;
+    top: 33.333%;
+    height: 1px;
+  }
+
+  .t-line.h2 {
+    left: 0;
+    right: 0;
+    top: 66.666%;
+    height: 1px;
+  }
+
+  .t-cross {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--grid-cross);
+  }
+
+  .t-cross.c1 { left: 33.333%; top: 33.333%; }
+  .t-cross.c2 { left: 66.666%; top: 33.333%; }
+  .t-cross.c3 { left: 33.333%; top: 66.666%; }
+  .t-cross.c4 { left: 66.666%; top: 66.666%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 72%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.05rem;
+    padding: 4.5rem 2rem 2.75rem 0.25rem;
+  }
+
+  .hero-upper {
+    padding-top: 0;
+  }
+
+  .eyebrow {
+    position: absolute;
+    top: 1.45rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    white-space: nowrap;
+  }
+
+  .hero-title {
+    font-size: clamp(3.6rem, 6.8vw, 5.8rem);
+    line-height: 0.98;
+    color: var(--vellum);
+  }
+
+  .hero-title em {
+    display: inline;
+    font-style: italic;
+    color: var(--vellum-soft);
+    padding-left: 0.1em;
+  }
+
+  .drop-initial {
+    font-size: 1em;
+    margin-right: 0;
+    color: var(--vellum);
+  }
+
+  .hero-lower {
+    max-width: 60ch;
+    padding-bottom: 0.25rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.2rem;
+    line-height: 1.58;
+    color: var(--vellum);
+    margin-bottom: 1.55rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-links {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.65rem;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1.5rem;
+  }
+
+  .section {
+    padding: 2.75rem 0;
+  }
+
+  .section-compact {
+    padding-top: 0.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+
+  .ledger {
+    background: var(--surface-soft);
+    border: 1px solid var(--rule-warm);
+    border-radius: var(--radius-md);
+    padding: 0.25rem 1.5rem;
+  }
+
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 155px 1fr 110px;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  .ledger-row:last-child {
+    border-bottom: 0;
+  }
+
+  .ledger-period {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ochre);
+  }
+
+  .ledger-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--vellum);
+    margin-bottom: 0.35rem;
+  }
+
+  .ledger-desc {
+    color: var(--vellum-soft);
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+
+  .ledger-tag {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ochre);
+  }
+
+  .ledger-tag.verdigris {
+    color: var(--verdigris);
+  }
+
+  @media (max-width: 900px) {
+    .hero-stage {
+      min-height: 430px;
+      flex-direction: column;
+    }
+
+    .hero-content {
+      max-width: 100%;
+      padding: 4rem 0.25rem 2.2rem;
+      gap: 2.25rem;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      top: 1.1rem;
+    }
+
+    .hero-links {
+      position: static;
+      justify-content: flex-start;
+      padding: 0 0.25rem 1.75rem;
+    }
+
+    .thirds-grid {
+      opacity: 0.45;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ledger {
+      padding: 0.25rem 1.25rem;
+    }
+
+    .ledger-row {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    .ledger-tag {
+      text-align: left;
+    }
+  }
+</style>
