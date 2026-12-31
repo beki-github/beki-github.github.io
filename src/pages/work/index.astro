@@ -143,8 +143,32 @@ const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
   }
 
   @media (max-width: 800px) {
+    .archive-section {
+      padding: calc(4.4rem + env(safe-area-inset-top, 0px)) 0 2.75rem;
+    }
+
+    .archive-title {
+      font-size: clamp(2.35rem, 10vw, 3.2rem);
+    }
+
+    .archive-lead {
+      font-size: 0.98rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .filters {
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      font-size: 0.9rem;
+      padding: 0.42rem 0.9rem;
+      min-height: 38px;
+    }
+
     .archive-grid {
       grid-template-columns: 1fr;
+      gap: 0.95rem;
     }
   }
 </style>

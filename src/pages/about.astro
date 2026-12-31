@@ -279,8 +279,40 @@ import skillsData from '../data/skills.json';
   }
 
   @media (max-width: 860px) {
+    .about-section {
+      padding: calc(4.4rem + env(safe-area-inset-top, 0px)) 0 2.75rem;
+    }
+
+    .about-title {
+      font-size: clamp(2.35rem, 10vw, 3.2rem);
+    }
+
+    .summary {
+      font-size: 1rem;
+      padding: 1.35rem 0 2rem;
+    }
+
     .cv-grid {
       grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .cv-block {
+      margin-bottom: 2.1rem;
+    }
+
+    .cv-entry-head h3 {
+      font-size: 1.35rem;
+    }
+
+    .side-card {
+      padding: 1.25rem 1.15rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .contact-list a,
+    .contact-list span {
+      overflow-wrap: anywhere;
     }
   }
 </style>

@@ -215,8 +215,46 @@ const { plate, title, subtitle, category, year, role, status, stack, repoUrl, li
   }
 
   @media (max-width: 760px) {
+    .case-study {
+      padding: calc(4.4rem + env(safe-area-inset-top, 0px)) 0 2.75rem;
+    }
+
+    .cs-title {
+      font-size: clamp(2.3rem, 10vw, 3.4rem);
+    }
+
+    .cs-subtitle {
+      font-size: 1.02rem;
+      margin-bottom: 1.35rem;
+    }
+
     .meta-strip {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem 0.75rem;
+      padding: 1.05rem 1.1rem;
+    }
+
+    .meta-strip .meta-cell {
+      font-size: 0.88rem;
+    }
+
+    .meta-strip .meta-cell:last-child {
+      grid-column: 1 / -1;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .highlights-box {
+      padding: 1.2rem 1.15rem;
+    }
+
+    .cs-body {
+      margin-bottom: 2.5rem;
+    }
+
+    .plate-nav {
+      flex-direction: column;
+      gap: 1.25rem;
     }
 
     .align-right {
