@@ -3,7 +3,6 @@ plate: "03"
 title: "readyGLsetup"
 subtitle: "Cross-platform CMake & VS Code OpenGL starter template with automated shader pipelines."
 category: "Graphics & Systems"
-year: "2026"
 role: "Creator & Maintainer"
 status: "Open Source · 10 stars"
 featured: true

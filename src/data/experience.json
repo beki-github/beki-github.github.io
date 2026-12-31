@@ -1,11 +1,11 @@
 {
   "experience": [
     {
-      "role": "Unity VR Developer",
+      "role": "Unity VR Developer Intern",
       "organization": "Efuye Gela",
-      "period": "2025 — Present",
+      "period": "Jun 26 — Oct 31, 2026",
       "location": "Ethiopia",
-      "type": "Experience",
+      "type": "Internship",
       "highlights": [
         "Engineered a modular VR task system in Unity (C#) using the Meta Interaction SDK to guide users through step-by-step interactive training scenarios.",
         "Built reusable object-detection and placement mechanics, automating how virtual items are recognized, spawned, and locked into place.",
@@ -18,7 +18,7 @@
     {
       "degree": "BSc. Computer Science",
       "institution": "Hawassa University",
-      "period": "Apr 2024 — Present",
+      "period": "2023 — Present",
       "location": "Hawassa, Ethiopia",
       "courses": [
         "Software Engineering",

@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 
 const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
-const { plate, title, subtitle, category, year, role, status, stack, repoUrl, liveUrl, highlights } =
+const { plate, title, subtitle, category, role, status, stack, repoUrl, liveUrl, highlights } =
   project.data;
 ---
 
@@ -42,10 +42,6 @@ const { plate, title, subtitle, category, year, role, status, stack, repoUrl, li
           <div class="meta-cell">
             <span class="mono muted">Role</span>
             <span>{role}</span>
-          </div>
-          <div class="meta-cell">
-            <span class="mono muted">Year</span>
-            <span>{year}</span>
           </div>
           <div class="meta-cell">
             <span class="mono muted">Status</span>
@@ -138,7 +134,7 @@ const { plate, title, subtitle, category, year, role, status, stack, repoUrl, li
 
   .meta-strip {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr 1fr 1.6fr;
     gap: 1.25rem;
     padding: 1.35rem 1.6rem;
     border: 1px solid var(--rule);
@@ -229,7 +225,7 @@ const { plate, title, subtitle, category, year, role, status, stack, repoUrl, li
     }
 
     .meta-strip {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem 0.75rem;
       padding: 1.05rem 1.1rem;
     }

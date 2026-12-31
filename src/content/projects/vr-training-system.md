@@ -3,7 +3,6 @@ plate: "02"
 title: "VR Training System"
 subtitle: "Modular step-by-step VR task framework and interaction mechanics built in Unity for Efuye Gela."
 category: "Interactive Systems"
-year: "2025–2026"
 role: "Unity VR Developer"
 status: "Production"
 featured: true

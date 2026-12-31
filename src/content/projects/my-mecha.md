@@ -3,7 +3,6 @@ plate: "05"
 title: "my-mecha"
 subtitle: "3D multiplayer shooter built in Godot 4.6 exploring networking, custom shaders, and 3D pipelines."
 category: "Interactive Systems"
-year: "2026"
 role: "Developer"
 status: "In Progress"
 featured: false

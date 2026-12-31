@@ -8,7 +8,6 @@ const projects = defineCollection({
     title: z.string(),
     subtitle: z.string(),
     category: z.enum(['Graphics & Systems', 'Interactive Systems', 'Backend & Tools']),
-    year: z.string(),
     role: z.string(),
     status: z.string().default('Completed'),
     featured: z.boolean().default(false),

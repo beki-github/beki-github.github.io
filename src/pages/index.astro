@@ -86,12 +86,12 @@ const featured = allProjects
     </div>
   </section>
 
-  <section class="section section-compact">
+  <section class="section">
     <div class="container">
       <div class="section-head">
         <div class="section-title-wrap">
           <span class="section-index">II.</span>
-          <h2 class="section-title">Experience &amp; Education</h2>
+          <h2 class="section-title">Experience</h2>
         </div>
         <a href="/about" class="text-link">Curriculum Vitae →</a>
       </div>
@@ -109,7 +109,20 @@ const featured = allProjects
             <span class="ledger-tag">{item.type}</span>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
 
+  <section class="section section-compact">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-index">III.</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+      </div>
+
+      <div class="ledger">
         {expData.education.map((edu) => (
           <div class="ledger-row">
             <span class="ledger-period">{edu.period}</span>

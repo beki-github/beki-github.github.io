@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project, lead = false } = Astro.props;
-const { plate, title, subtitle, category, year, stack, status } = project.data;
+const { plate, title, subtitle, category, stack, status } = project.data;
 ---
 
 <a href={`/work/${project.id}`} class={`project-card ${lead ? 'is-lead' : ''}`}>
@@ -17,7 +17,6 @@ const { plate, title, subtitle, category, year, stack, status } = project.data;
       <span class="sep">·</span>
       {category}
     </span>
-    <span class="card-year">{year}</span>
   </div>
 
   <div class="card-body">
@@ -121,13 +120,6 @@ const { plate, title, subtitle, category, year, stack, status } = project.data;
 
   .sep {
     color: var(--rule-warm);
-  }
-
-  .card-year {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.96rem;
-    color: var(--ochre);
   }
 
   .card-title {

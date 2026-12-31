@@ -3,7 +3,6 @@ plate: "04"
 title: "Games Backend API"
 subtitle: "Django REST backend for player auth, progress tracking, achievements, and leaderboards."
 category: "Backend & Tools"
-year: "2025"
 role: "Backend Developer"
 status: "Completed"
 featured: true

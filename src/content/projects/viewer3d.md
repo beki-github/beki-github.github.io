@@ -3,7 +3,6 @@ plate: "01"
 title: "Viewer3D"
 subtitle: "Multithreaded OpenGL 4.3 real-time 3D image viewer with async GPU texture promotion."
 category: "Graphics & Systems"
-year: "2026"
 role: "Sole Developer"
 status: "Active"
 featured: true

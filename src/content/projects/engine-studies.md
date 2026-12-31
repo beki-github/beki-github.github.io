@@ -3,7 +3,6 @@ plate: "06"
 title: "rollAball & white-knight"
 subtitle: "Focused Unity 6 (C#) and Godot 4 (GDScript) interactive prototypes."
 category: "Interactive Systems"
-year: "2026"
 role: "Developer"
 status: "Completed"
 featured: false
